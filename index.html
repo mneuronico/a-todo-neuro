@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Todo Neuro – Award-Winning Neuroscience Podcast</title>
+    <meta name="description" content="A Todo Neuro: Award-winning neuroscience podcast by SAN Argentina. Conversations with leading researchers exploring the brain, cognition, and beyond.">
+    <meta property="og:title" content="A Todo Neuro – Neuroscience Podcast">
+    <meta property="og:description" content="Award-winning podcast exploring neuroscience through conversations with Argentina's brightest researchers.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="logo.jpg">
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <img src="logo.jpg" alt="A Todo Neuro" class="logo-img">
+                <span class="logo-text">A Todo <span>Neuro</span></span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#about" data-i18n="nav.about">About</a>
+                <a href="#award" data-i18n="nav.award">Award</a>
+                <a href="#episodes" data-i18n="nav.episodes">Episodes</a>
+                <a href="#impact" data-i18n="nav.impact">Impact</a>
+            </div>
+            <div class="nav-actions">
+                <button id="langToggle" class="lang-toggle" aria-label="Toggle language">
+                    <span class="lang-option active" data-lang="en">EN</span>
+                    <span class="lang-divider">/</span>
+                    <span class="lang-option" data-lang="es">ES</span>
+                </button>
+                <a href="https://open.spotify.com/show/6LdyBg9iilTrQ7g9tdAiFX" target="_blank" rel="noopener" class="spotify-cta">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                    <span data-i18n="nav.listen">Listen</span>
+                </a>
+                <button id="menuToggle" class="menu-toggle" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <section id="hero">
+        <canvas id="neuralCanvas"></canvas>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge anim-in" data-delay="0">
+                <span class="badge-icon">🏆</span>
+                <span data-i18n="hero.badge">SfN Award-Winning Podcast</span>
+            </div>
+            <h1 class="hero-title anim-in" data-delay="1">A Todo Neuro</h1>
+            <p class="hero-tagline anim-in" data-delay="2" data-i18n="hero.tagline">
+                Exploring the fascinating world of neuroscience through conversations with Argentina's leading researchers
+            </p>
+            <div class="hero-stars anim-in" data-delay="3">
+                <div class="stars">★★★★★</div>
+                <span class="star-count">5.0 (26)</span>
+            </div>
+            <div class="hero-actions anim-in" data-delay="4">
+                <a href="https://open.spotify.com/show/6LdyBg9iilTrQ7g9tdAiFX" target="_blank" rel="noopener" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                    <span data-i18n="hero.listenNow">Listen Now</span>
+                </a>
+                <a href="#episodes" class="btn btn-outline">
+                    <span data-i18n="hero.topEpisodes">Top Episodes</span>
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator anim-in" data-delay="5">
+            <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+            <span data-i18n="hero.scroll">Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT ==================== -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-visual anim-in">
+                    <svg viewBox="0 0 500 400" class="neuron-svg" aria-hidden="true">
+                        <!-- Dendrites -->
+                        <path class="dendrite d1" d="M150,100 Q120,60 80,30" />
+                        <path class="dendrite d2" d="M150,100 Q100,80 60,90" />
+                        <path class="dendrite d3" d="M150,100 Q130,50 110,20" />
+                        <path class="dendrite d4" d="M150,100 Q170,50 160,15" />
+                        <path class="dendrite d5" d="M150,100 Q190,70 210,40" />
+                        <path class="dendrite d1b" d="M80,30 Q60,15 40,20" />
+                        <path class="dendrite d2b" d="M60,90 Q40,95 20,85" />
+                        <path class="dendrite d3b" d="M110,20 Q100,5 80,10" />
+                        <path class="dendrite d4b" d="M160,15 Q155,0 140,5" />
+                        <path class="dendrite d5b" d="M210,40 Q230,25 240,30" />
+                        <!-- Soma -->
+                        <ellipse class="soma" cx="175" cy="160" rx="50" ry="60" />
+                        <ellipse class="nucleus" cx="175" cy="155" rx="20" ry="22" />
+                        <!-- Axon -->
+                        <path class="axon" d="M210,200 Q260,240 280,260 Q310,290 340,290 Q370,290 400,310 Q430,330 450,330" />
+                        <!-- Myelin sheaths -->
+                        <ellipse class="myelin" cx="260" cy="243" rx="18" ry="10" transform="rotate(35,260,243)" />
+                        <ellipse class="myelin" cx="310" cy="280" rx="18" ry="10" transform="rotate(10,310,280)" />
+                        <ellipse class="myelin" cx="370" cy="295" rx="18" ry="10" transform="rotate(-5,370,295)" />
+                        <ellipse class="myelin" cx="420" cy="322" rx="18" ry="10" transform="rotate(30,420,322)" />
+                        <!-- Axon terminals -->
+                        <circle class="terminal" cx="450" cy="330" r="8" />
+                        <circle class="terminal" cx="460" cy="345" r="6" />
+                        <circle class="terminal" cx="440" cy="348" r="6" />
+                        <!-- Action potential signal -->
+                        <circle class="signal-pulse" r="6" fill="url(#signalGrad)">
+                            <animateMotion dur="3s" repeatCount="indefinite" path="M210,200 Q260,240 280,260 Q310,290 340,290 Q370,290 400,310 Q430,330 450,330" />
+                        </circle>
+                        <!-- Gradient definitions -->
+                        <defs>
+                            <radialGradient id="signalGrad">
+                                <stop offset="0%" stop-color="#4ecdc4" stop-opacity="1" />
+                                <stop offset="100%" stop-color="#4ecdc4" stop-opacity="0" />
+                            </radialGradient>
+                            <radialGradient id="somaGrad" cx="40%" cy="40%">
+                                <stop offset="0%" stop-color="#2a5a6e" />
+                                <stop offset="100%" stop-color="#162444" />
+                            </radialGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="about-text">
+                    <h2 class="section-label anim-in" data-i18n="about.label">The Podcast</h2>
+                    <h3 class="section-title anim-in" data-i18n="about.title">Neuroscience, one conversation at a time</h3>
+                    <p class="anim-in" data-i18n="about.p1">
+                        A Todo Neuro is the official podcast of the Argentine Society for Neuroscience Research (SAN). Through engaging, casual conversations with researchers working across the most diverse areas of Argentine neuroscience, we bring cutting-edge science to a wide audience.
+                    </p>
+                    <p class="anim-in" data-i18n="about.p2">
+                        From sleep and memory to brain-computer interfaces, each episode unpacks fascinating topics in non-academic language — making neuroscience accessible, entertaining, and human.
+                    </p>
+                    <div class="about-features anim-in">
+                        <div class="feature">
+                            <div class="feature-icon">🧠</div>
+                            <div>
+                                <strong data-i18n="about.f1title">Diverse Topics</strong>
+                                <span data-i18n="about.f1desc">From molecular to cognitive neuroscience</span>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🎙️</div>
+                            <div>
+                                <strong data-i18n="about.f2title">Casual Conversations</strong>
+                                <span data-i18n="about.f2desc">Accessible, non-academic language</span>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">⚖️</div>
+                            <div>
+                                <strong data-i18n="about.f3title">Inclusive & Balanced</strong>
+                                <span data-i18n="about.f3desc">Gender, regional, and thematic diversity</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://saneurociencias.org.ar/" target="_blank" rel="noopener" class="about-link anim-in">
+                        <span data-i18n="about.san">Visit SAN →</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STATS BAR ==================== -->
+    <section id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card anim-in" data-delay="0">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-number" data-count="5.0" data-decimals="1">0</div>
+                    <div class="stat-label" data-i18n="stats.stars">Star Rating</div>
+                </div>
+                <div class="stat-connector"><div class="connector-pulse"></div></div>
+                <div class="stat-card anim-in" data-delay="1">
+                    <div class="stat-icon">🌎</div>
+                    <div class="stat-number" data-count="47">0</div>
+                    <div class="stat-label" data-i18n="stats.countries">Countries</div>
+                </div>
+                <div class="stat-connector"><div class="connector-pulse"></div></div>
+                <div class="stat-card anim-in" data-delay="2">
+                    <div class="stat-icon">🎧</div>
+                    <div class="stat-number" data-count="5600" data-suffix="+">0</div>
+                    <div class="stat-label" data-i18n="stats.streams">Top 10 Streams</div>
+                </div>
+                <div class="stat-connector"><div class="connector-pulse"></div></div>
+                <div class="stat-card anim-in" data-delay="3">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-number stat-text-val" data-i18n="stats.awardVal">SfN Winner</div>
+                    <div class="stat-label" data-i18n="stats.award">Intl. Award</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== AWARD ==================== -->
+    <section id="award">
+        <div class="container">
+            <div class="award-layout">
+                <div class="award-badge anim-in">
+                    <div class="award-trophy">
+                        <div class="trophy-glow"></div>
+                        <img src="logo.jpg" alt="A Todo Neuro" class="award-logo">
+                    </div>
+                    <div class="award-org">
+                        <span data-i18n="award.by">Awarded by</span>
+                        <strong>Society for Neuroscience</strong>
+                        <span class="award-year">2024</span>
+                    </div>
+                </div>
+                <div class="award-info">
+                    <h2 class="section-label anim-in" data-i18n="award.label">Recognition</h2>
+                    <h3 class="section-title anim-in" data-i18n="award.title">Next Generation Award</h3>
+                    <p class="award-subtitle anim-in" data-i18n="award.subtitle">
+                        Science Education &amp; Outreach — Pre/Postdoctoral Level
+                    </p>
+                    <p class="anim-in" data-i18n="award.desc">
+                        The Society for Neuroscience's Next Generation Award recognizes outstanding contributions to public communication, outreach, and education about neuroscience. A Todo Neuro was recognized for highlighting neuroscience research in Argentina and exploring neuroscience topics from an entertaining and human perspective, reaching thousands of listeners across Spanish-speaking countries.
+                    </p>
+                    <blockquote class="award-quote anim-in">
+                        <p data-i18n="award.quote">
+                            "Focusing on transmitting key concepts in non-academic language to a wide audience... episodes have attracted thousands of listeners from Argentina and other Spanish-speaking countries."
+                        </p>
+                        <cite>— Society for Neuroscience</cite>
+                    </blockquote>
+                    <a href="https://www.sfn.org/publications/latest-news/2024/09/16/society-for-neuroscience-2024-education-and-outreach-awards" target="_blank" rel="noopener" class="award-link anim-in">
+                        <span data-i18n="award.readMore">Read the Full Announcement →</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== EPISODES ==================== -->
+    <section id="episodes">
+        <div class="container">
+            <h2 class="section-label center anim-in" data-i18n="episodes.label">Top Episodes</h2>
+            <h3 class="section-title center anim-in" data-i18n="episodes.title">Most-listened episodes of all time</h3>
+            <p class="section-subtitle center anim-in" data-i18n="episodes.subtitle">Click any episode to listen on Spotify</p>
+
+            <div class="pathway-container">
+                <!-- Central neural pathway line (SVG) -->
+                <div class="pathway-line" aria-hidden="true">
+                    <svg width="4" height="100%" preserveAspectRatio="none">
+                        <line x1="2" y1="0" x2="2" y2="100%" class="pathway-bg" />
+                        <line x1="2" y1="0" x2="2" y2="100%" class="pathway-fill" />
+                    </svg>
+                </div>
+
+                <!-- Episode 1 -->
+                <div class="episode-node left anim-in" data-delay="0">
+                    <div class="node-dot"><div class="node-ring"></div></div>
+                    <a href="https://open.spotify.com/episode/3DnLPHWvdcWhAIH3erCqsb" target="_blank" rel="noopener" class="episode-card" data-episode-id="3DnLPHWvdcWhAIH3erCqsb">
+                        <div class="episode-rank">#1</div>
+                        <div class="episode-info">
+                            <h4>¿Por qué dormimos?</h4>
+                            <p class="episode-guest">Nara Muraro</p>
+                        </div>
+                        <div class="episode-streams">
+                            <span class="stream-bar" style="--pct:100%"></span>
+                            <span class="stream-count">730</span>
+                        </div>
+                        <div class="episode-play-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Episode 2 -->
+                <div class="episode-node right anim-in" data-delay="1">
+                    <div class="node-dot"><div class="node-ring"></div></div>
+                    <a href="https://open.spotify.com/episode/1YvS60MPAhfZCCszDZOEYb" target="_blank" rel="noopener" class="episode-card" data-episode-id="1YvS60MPAhfZCCszDZOEYb">
+                        <div class="episode-rank">#2</div>
+                        <div class="episode-info">
+                            <h4>¿Cómo envejece nuestro cerebro?</h4>
+                            <p class="episode-guest">Alejandro Schinder</p>
+                        </div>
+                        <div class="episode-streams">
+                            <span class="stream-bar" style="--pct:94%"></span>
+                            <span class="stream-count">686</span>
+                        </div>
+                        <div class="episode-play-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Episode 3 -->
+                <div class="episode-node left anim-in" data-delay="2">
+                    <div class="node-dot"><div class="node-ring"></div></div>
+                    <a href="https://open.spotify.com/episode/0ihzBtpbESljFJUccqr85K" target="_blank" rel="noopener" class="episode-card" data-episode-id="0ihzBtpbESljFJUccqr85K">
+                        <div class="episode-rank">#3</div>
+                        <div class="episode-info">
+                            <h4>La belleza de las neuronas</h4>
+                            <p class="episode-guest">Nicolás Unsain</p>
+                        </div>
+                        <div class="episode-streams">
+                            <span class="stream-bar" style="--pct:78%"></span>
+                            <span class="stream-count">568</span>
+                        </div>
+                        <div class="episode-play-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Episode 4 -->
+                <div class="episode-node right anim-in" data-delay="3">
+                    <div class="node-dot"><div class="node-ring"></div></div>
+                    <a href="https://open.spotify.com/episode/6FEyPMKmLO6v2QrRRvUKnL" target="_blank" rel="noopener" class="episode-card" data-episode-id="6FEyPMKmLO6v2QrRRvUKnL">
+                        <div class="episode-rank">#4</div>
+                        <div class="episode-info">
+                            <h4>Ecos del pasado, memoria y emociones</h4>
+                            <p class="episode-guest">Noelia Weisstaub</p>
+                        </div>
+                        <div class="episode-streams">
+                            <span class="stream-bar" style="--pct:77%"></span>
+                            <span class="stream-count">561</span>
+                        </div>
+                        <div class="episode-play-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Episode 5 -->
+                <div class="episode-node left anim-in" data-delay="4">
+                    <div class="node-dot"><div class="node-ring"></div></div>
+                    <a href="https://open.spotify.com/episode/4by34LqyTJR7WNxxqMab4z" target="_blank" rel="noopener" class="episode-card" data-episode-id="4by34LqyTJR7WNxxqMab4z">
+                        <div class="episode-rank">#5</div>
+                        <div class="episode-info">
+                            <h4>Nuestro reloj interno</h4>
+                            <p class="episode-guest">Esteban Beckwith</p>
+                        </div>
+                        <div class="episode-streams">
+                            <span class="stream-bar" style="--pct:76%"></span>
+                            <span class="stream-count">557</span>
+                        </div>
+                        <div class="episode-play-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Episode 6 -->
+                <div class="episode-node right anim-in" data-delay="5">
+                    <div class="node-dot"><div class="node-ring"></div></div>
+                    <a href="https://open.spotify.com/episode/6erJb8ApErlrEXDxU7iWTS" target="_blank" rel="noopener" class="episode-card" data-episode-id="6erJb8ApErlrEXDxU7iWTS">
+                        <div class="episode-rank">#6</div>
+                        <div class="episode-info">
+                            <h4>Alimentación sana, cerebro sano</h4>
+                            <p class="episode-guest">Florencia Rossetti</p>
+                        </div>
+                        <div class="episode-streams">
+                            <span class="stream-bar" style="--pct:74%"></span>
+                            <span class="stream-count">537</span>
+                        </div>
+                        <div class="episode-play-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Episode 7 -->
+                <div class="episode-node left anim-in" data-delay="6">
+                    <div class="node-dot"><div class="node-ring"></div></div>
+                    <a href="https://open.spotify.com/episode/3RGFSPhZ4zc3sChkASVI3P" target="_blank" rel="noopener" class="episode-card" data-episode-id="3RGFSPhZ4zc3sChkASVI3P">
+                        <div class="episode-rank">#7</div>
+                        <div class="episode-info">
+                            <h4>Los cangrejos y el libre albedrío</h4>
+                            <p class="episode-guest">Daniel Tomsic</p>
+                        </div>
+                        <div class="episode-streams">
+                            <span class="stream-bar" style="--pct:74%"></span>
+                            <span class="stream-count">537</span>
+                        </div>
+                        <div class="episode-play-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Episode 8 -->
+                <div class="episode-node right anim-in" data-delay="7">
+                    <div class="node-dot"><div class="node-ring"></div></div>
+                    <a href="https://open.spotify.com/episode/07hXbYIHhc5ZqbEYNh1N54" target="_blank" rel="noopener" class="episode-card" data-episode-id="07hXbYIHhc5ZqbEYNh1N54">
+                        <div class="episode-rank">#8</div>
+                        <div class="episode-info">
+                            <h4>Tiempo de Ciencia</h4>
+                            <p class="episode-guest">Diego Golombek</p>
+                        </div>
+                        <div class="episode-streams">
+                            <span class="stream-bar" style="--pct:69%"></span>
+                            <span class="stream-count">506</span>
+                        </div>
+                        <div class="episode-play-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Episode 9 -->
+                <div class="episode-node left anim-in" data-delay="8">
+                    <div class="node-dot"><div class="node-ring"></div></div>
+                    <a href="https://open.spotify.com/episode/4F8ScpSYFEtZeGgqttlkjI" target="_blank" rel="noopener" class="episode-card" data-episode-id="4F8ScpSYFEtZeGgqttlkjI">
+                        <div class="episode-rank">#9</div>
+                        <div class="episode-info">
+                            <h4>El cerebro más allá de las neuronas</h4>
+                            <p class="episode-guest">Verónica Murta</p>
+                        </div>
+                        <div class="episode-streams">
+                            <span class="stream-bar" style="--pct:65%"></span>
+                            <span class="stream-count">474</span>
+                        </div>
+                        <div class="episode-play-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Episode 10 -->
+                <div class="episode-node right anim-in" data-delay="9">
+                    <div class="node-dot"><div class="node-ring"></div></div>
+                    <a href="https://open.spotify.com/episode/2Undn7pKkgIXctMfs7pd0k" target="_blank" rel="noopener" class="episode-card" data-episode-id="2Undn7pKkgIXctMfs7pd0k">
+                        <div class="episode-rank">#10</div>
+                        <div class="episode-info">
+                            <h4>Neurociencia en el aula</h4>
+                            <p class="episode-guest">Cecilia Calero</p>
+                        </div>
+                        <div class="episode-streams">
+                            <span class="stream-bar" style="--pct:65%"></span>
+                            <span class="stream-count">473</span>
+                        </div>
+                        <div class="episode-play-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Spotify embed player -->
+            <div class="spotify-embed-section anim-in">
+                <iframe style="border-radius:12px" src="https://open.spotify.com/embed/show/6LdyBg9iilTrQ7g9tdAiFX?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== IMPACT ==================== -->
+    <section id="impact">
+        <div class="container">
+            <h2 class="section-label center anim-in" data-i18n="impact.label">Impact</h2>
+            <h3 class="section-title center anim-in" data-i18n="impact.title">Reaching brains across the globe</h3>
+
+            <div class="impact-grid">
+                <!-- Countries -->
+                <div class="impact-card anim-in">
+                    <h4 data-i18n="impact.geo">🌎 Geographic Reach</h4>
+                    <p class="impact-note" data-i18n="impact.geoNote">Listeners across 47 countries and regions</p>
+                    <div class="bar-chart">
+                        <div class="bar-row">
+                            <span class="bar-label">Argentina</span>
+                            <div class="bar-track"><div class="bar-fill" style="--target:82.5%"></div></div>
+                            <span class="bar-value">82.5%</span>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label">Chile</span>
+                            <div class="bar-track"><div class="bar-fill" style="--target:3.1%"></div></div>
+                            <span class="bar-value">3.1%</span>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label" data-i18n="impact.mexico">Mexico</span>
+                            <div class="bar-track"><div class="bar-fill" style="--target:1.8%"></div></div>
+                            <span class="bar-value">1.8%</span>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label" data-i18n="impact.spain">Spain</span>
+                            <div class="bar-track"><div class="bar-fill" style="--target:1.7%"></div></div>
+                            <span class="bar-value">1.7%</span>
+                        </div>
+                        <div class="bar-row">
+                            <span class="bar-label" data-i18n="impact.usa">United States</span>
+                            <div class="bar-track"><div class="bar-fill" style="--target:1.6%"></div></div>
+                            <span class="bar-value">1.6%</span>
+                        </div>
+                        <div class="bar-row bar-row-more">
+                            <span class="bar-label" data-i18n="impact.others">+ 42 more countries</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demographics -->
+                <div class="impact-card anim-in">
+                    <h4 data-i18n="impact.demo">👥 Audience Demographics</h4>
+
+                    <div class="demo-section">
+                        <h5 data-i18n="impact.gender">Gender</h5>
+                        <div class="gender-viz">
+                            <div class="gender-bar">
+                                <div class="gender-seg female" style="--w:57.5%" data-label="57.5%">
+                                    <span data-i18n="impact.female">Female</span>
+                                </div>
+                                <div class="gender-seg male" style="--w:38.9%" data-label="38.9%">
+                                    <span data-i18n="impact.male">Male</span>
+                                </div>
+                                <div class="gender-seg other-g" style="--w:3.6%" data-label="3.6%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="demo-section">
+                        <h5 data-i18n="impact.age">Age Distribution</h5>
+                        <div class="age-chart">
+                            <div class="age-bar-group">
+                                <div class="age-col" style="--h:2%"><span>0.4%</span></div>
+                                <div class="age-label">0-17</div>
+                            </div>
+                            <div class="age-bar-group">
+                                <div class="age-col" style="--h:25%"><span>6.2%</span></div>
+                                <div class="age-label">18-22</div>
+                            </div>
+                            <div class="age-bar-group">
+                                <div class="age-col" style="--h:96%"><span>23.5%</span></div>
+                                <div class="age-label">23-27</div>
+                            </div>
+                            <div class="age-bar-group highlight">
+                                <div class="age-col" style="--h:100%"><span>24.5%</span></div>
+                                <div class="age-label">28-34</div>
+                            </div>
+                            <div class="age-bar-group">
+                                <div class="age-col" style="--h:86%"><span>21.0%</span></div>
+                                <div class="age-label">35-44</div>
+                            </div>
+                            <div class="age-bar-group">
+                                <div class="age-col" style="--h:77%"><span>18.8%</span></div>
+                                <div class="age-label">45-59</div>
+                            </div>
+                            <div class="age-bar-group">
+                                <div class="age-col" style="--h:22%"><span>5.4%</span></div>
+                                <div class="age-label">60+</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HOST ==================== -->
+    <section id="host">
+        <div class="container">
+            <div class="host-layout">
+                <div class="host-info anim-in">
+                    <h2 class="section-label" data-i18n="host.label">The Host</h2>
+                    <h3 class="section-title" data-i18n="host.name">Nicolás Martorell</h3>
+                    <p data-i18n="host.bio1">
+                        Graduate student in computational neuroscience at the University of Buenos Aires, member of the SfN Buenos Aires chapter, and lead member of the Board of Communication and Outreach of SAN.
+                    </p>
+                    <p data-i18n="host.bio2">
+                        Creator of A Todo Neuro and coordinator for "Xplora," a science communication channel that has worked with major Argentine television stations, producing science education content that has garnered hundreds of thousands of followers and millions of views.
+                    </p>
+                    <div class="host-tags anim-in">
+                        <span class="tag" data-i18n="host.t1">Computational Neuroscience</span>
+                        <span class="tag" data-i18n="host.t2">Science Communication</span>
+                        <span class="tag" data-i18n="host.t3">SfN Award Winner</span>
+                        <span class="tag" data-i18n="host.t4">UBA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CTA ==================== -->
+    <section id="cta">
+        <div class="cta-canvas-bg"></div>
+        <div class="container">
+            <div class="cta-content anim-in">
+                <h2 data-i18n="cta.title">Ready to explore your brain?</h2>
+                <p data-i18n="cta.subtitle">Join thousands of listeners discovering neuroscience in a whole new way.</p>
+                <div class="cta-buttons">
+                    <a href="https://open.spotify.com/show/6LdyBg9iilTrQ7g9tdAiFX" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+                        <span data-i18n="cta.spotify">Listen on Spotify</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="logo.jpg" alt="A Todo Neuro" class="footer-logo">
+                    <p data-i18n="footer.desc">A podcast by SAN — Sociedad Argentina de Investigación en Neurociencias</p>
+                </div>
+                <div class="footer-links">
+                    <h5 data-i18n="footer.links">Links</h5>
+                    <a href="https://open.spotify.com/show/6LdyBg9iilTrQ7g9tdAiFX" target="_blank" rel="noopener">Spotify</a>
+                    <a href="https://saneurociencias.org.ar/" target="_blank" rel="noopener">SAN</a>
+                    <a href="https://www.sfn.org/publications/latest-news/2024/09/16/society-for-neuroscience-2024-education-and-outreach-awards" target="_blank" rel="noopener" data-i18n="footer.sfnAward">SfN Award</a>
+                </div>
+                <div class="footer-links">
+                    <h5 data-i18n="footer.sections">Sections</h5>
+                    <a href="#about" data-i18n="footer.about">About</a>
+                    <a href="#episodes" data-i18n="footer.episodes">Episodes</a>
+                    <a href="#impact" data-i18n="footer.impact">Impact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024–2026 A Todo Neuro · SAN · <span data-i18n="footer.rights">All rights reserved</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script src="js/main.js"></script>
+</body>
+</html>
