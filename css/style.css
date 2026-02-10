@@ -177,6 +177,7 @@ h1, h2, h3, h4, h5 { font-family: var(--font-heading); line-height: 1.2; }
     font-size: 1.15rem;
     font-weight: 600;
     color: var(--text);
+    line-height: 1.05;
 }
 .logo-text span { color: var(--accent); }
 
@@ -1397,6 +1398,11 @@ h1, h2, h3, h4, h5 { font-family: var(--font-heading); line-height: 1.2; }
 }
 
 @media (max-width: 480px) {
+    .logo-text {
+        font-size: 1rem;
+        white-space: nowrap;
+    }
+
     .hero-actions {
         flex-direction: column;
         width: 100%;
